@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import shutil
 import unittest
 
 from quotelens.db import connect
@@ -136,6 +137,7 @@ class AppTests(unittest.TestCase):
         for url in ("/", "/upload", "/ask", "/healthz"):
             self.assertEqual(self.c.get(url).status_code, 200, url)
 
+    @unittest.skipUnless(shutil.which("tesseract"), "Tesseract OCR not installed")
     def test_scan_upload_goes_to_review(self):
         docs = clean_docs(1, layout=(0, 0, 1), directory=self.dir)
         r = self.upload(docs[0][1])
@@ -143,6 +145,18 @@ class AppTests(unittest.TestCase):
         self.assertEqual(r.get_json()["status"], "needs_review")
         self.assertEqual(r.get_json()["kind"], "image")
         self.assertIn("OCR", r.get_json()["message"])
+
+
+
+class NoOcrTests(unittest.TestCase):
+    @unittest.skipIf(shutil.which("tesseract"), "only meaningful without Tesseract")
+    def test_scan_without_ocr_engine_fails_cleanly(self):
+        app, cfg, d = make_env()
+        docs = clean_docs(1, layout=(0, 0, 1), directory=d)
+        with open(docs[0][1], "rb") as f:
+            r = app.test_client().post("/api/documents", data={"file": (f, "scan.jpg")}, content_type="multipart/form-data")
+        self.assertEqual(r.get_json()["status"], "failed")
+        self.assertIn("tesseract", r.get_json()["message"].lower())
 
 
 if __name__ == "__main__":
