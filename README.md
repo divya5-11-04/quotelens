@@ -57,6 +57,10 @@ docker build -t quotelens . && docker run -p 8000:8000 -v quotelens-data:/data q
 
 Run `python -m quotelens init` inside the container once (`docker exec`) to seed the demo price history.
 
+## Architecture
+
+Component diagram and request flow: [docs/architecture.md](docs/architecture.md).
+
 ## Layout
 
 ```
