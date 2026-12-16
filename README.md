@@ -2,6 +2,10 @@
 
 Read supplier quotations (PDFs and photos), check the prices, and compare suppliers for the same request.
 
+![Demo: uploading a quotation, line matching and checks, supplier comparison, asking which quotes are flagged (generated data)](docs/media/demo.gif)
+
+*Recorded locally with `python -m quotelens generate` samples (text PDFs; scans need Tesseract).*
+
 ## The problem
 
 A site or procurement engineer asks three or four suppliers for rates on the same list of materials. The replies come back as PDFs, scanned sheets and photos, each worded differently ("TMT Rebar Fe 500D 12 mm dia", "Fe500D TMT bars 12mm"). Someone retypes them into a spreadsheet, and mistakes get through: a rate quoted per tonne but typed as per kg, a line total that does not add up, a rate far from what was paid last month. Quotelens reads the files, matches each line to a materials catalog, flags the suspicious ones, and shows a side-by-side comparison.
